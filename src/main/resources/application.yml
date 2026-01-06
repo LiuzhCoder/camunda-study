@@ -1,0 +1,26 @@
+camunda:
+  bpm:
+    admin-user:
+      id: admin
+      password: admin
+      # 👇 新增下面这一块
+    generic-properties:
+      properties:
+        # 如果流程图中没填 TTL，默认都设为 180 天，不要报错
+        historyTimeToLive: P180D
+    filter:
+      create: All tasks
+
+server:
+  port: 8080
+
+spring:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console  # 控制台访问路径
+  datasource:
+    url: jdbc:h2:mem:camunda-db;DB_CLOSE_DELAY=-1 # 强制指定数据库名字，防止连错
+    username: sa
+    password: sa
+    driver-class-name: org.h2.Driver
